@@ -2,10 +2,11 @@
 
 export const STORY = [
   "Il existe mille façons d'être dans l'excès.",
-  "Dans l'amour, le travail, la fête, le sport. Ou dans ce qu'on s'envoie.",
-  "Mais au fond, il n'y en a que deux sortes.",
-  'Celles qui te détruisent : ta vie, tes proches, ta tête.',
-  'Et celles qui te reconstruisent : ta confiance, ton corps, tes rêves.',
+  "Dans l'amour, le travail, la fête, le sport… et bien d'autres encore.",
+  'Mais au fond, ces excès se rangent en deux catégories.',
+  "Ceux qui te détruisent. La drogue, l'alcool : ta vie, tes relations, ta psyché.",
+  "Et ceux qui te reconstruisent. Qui te donnent confiance, te rendent capable de tout, t'aident à réaliser tes rêves.",
+  'Runnacer. Courir pour renaître.',
 ];
 
 export const INVITE = 'Aide-moi à choisir sa couleur, sa police et son ton.';

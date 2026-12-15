@@ -44,11 +44,12 @@ function hexToVec3(hex) {
   return new THREE.Vector3(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
 }
 
-function placePlane(mesh, index, spread) {
+function placePlane(mesh, index, spread, tall) {
   const angle = index * 2.399963 + Math.random() * 0.6;
   const radius = 3.0 + Math.random() * 3.4;
   mesh.position.x = Math.cos(angle) * radius * spread;
-  mesh.position.y = Math.sin(angle) * radius * 0.8;
+  // En format téléphone, les photos passent surtout au-dessus et en dessous du texte.
+  mesh.position.y = Math.sin(angle) * radius * (tall ? 1.3 : 0.8);
   mesh.rotation.y = -mesh.position.x * 0.07;
   mesh.rotation.z = (Math.random() - 0.5) * 0.16;
 }
@@ -71,6 +72,8 @@ export function createScene(canvas) {
   const pointer = { x: 0, y: 0 };
   let speed = CRUISE_SPEED;
   let spread = 1;
+  let tall = false;
+  let mode = 'story';
 
   const loader = new THREE.TextureLoader();
   const geometry = new THREE.PlaneGeometry(1, 1);
@@ -87,10 +90,16 @@ export function createScene(canvas) {
     const mesh = new THREE.Mesh(geometry, material);
     mesh.scale.set(PLANE_HEIGHT * ratio, PLANE_HEIGHT, 1);
     mesh.position.z = -4 - (i / total) * DEPTH;
-    placePlane(mesh, i, spread);
+    placePlane(mesh, i, spread, tall);
     scene.add(mesh);
     return mesh;
   });
+
+  // Luminosité des photos : plus forte sur téléphone, où elles occupent moins de place.
+  function applyMode() {
+    target.tint = mode === 'game' ? 0.92 : 0;
+    target.dim = mode === 'game' ? (tall ? 0.72 : 0.5) : (tall ? 0.8 : 0.62);
+  }
 
   function resize() {
     const w = window.innerWidth;
@@ -98,7 +107,9 @@ export function createScene(canvas) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    spread = Math.min(1.25, Math.max(0.42, (w / h) * 0.72));
+    tall = h > w;
+    spread = tall ? 0.62 : Math.min(1.25, (w / h) * 0.72);
+    applyMode();
   }
   window.addEventListener('resize', resize);
   window.addEventListener('pointermove', (e) => {
@@ -106,7 +117,7 @@ export function createScene(canvas) {
     pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
   });
   resize();
-  planes.forEach((mesh, i) => placePlane(mesh, i, spread));
+  planes.forEach((mesh, i) => placePlane(mesh, i, spread, tall));
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let last = performance.now();
@@ -119,7 +130,7 @@ export function createScene(canvas) {
       mesh.position.z += step;
       if (mesh.position.z > 2) {
         mesh.position.z -= DEPTH;
-        placePlane(mesh, i + Math.floor(now), spread);
+        placePlane(mesh, i + Math.floor(now), spread, tall);
       }
     });
     uniforms.uTint.value += (target.tint - uniforms.uTint.value) * Math.min(1, dt * 3);
@@ -136,9 +147,9 @@ export function createScene(canvas) {
     /** Coup d'accélérateur à chaque changement d'écran. */
     boost() { if (!reduced) speed = BOOST_SPEED; },
     /** mode : 'story' (photos en couleurs) ou 'game' (photos teintées, plus sombres). */
-    setMode(mode) {
-      target.tint = mode === 'game' ? 0.92 : 0;
-      target.dim = mode === 'game' ? 0.42 : 0.34;
+    setMode(next) {
+      mode = next;
+      applyMode();
     },
     /** Teinte des photos : les deux couleurs de l'ambiance, ou à défaut une gamme tirée de l'accent. */
     setTheme(theme) {

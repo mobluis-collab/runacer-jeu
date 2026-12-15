@@ -100,3 +100,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .opt.swatch { min-height: 96px; overflow: visible; }
 .opt.swatch small { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 9px; letter-spacing: 0; }
 .opts { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--fg) 60%, transparent) transparent; }
+
+/* Chaque mot de l'histoire sur sa bande : le texte reste lisible même avec des photos lumineuses. */
+.line.hand { text-shadow: none; line-height: 1.5; }
+.hand .w { background: var(--bg); padding: .06em .24em; margin: 0 -.03em; }
+/* Téléphone : le voile ne couvre qu'une bande derrière le texte, pour laisser voir les photos. */
+@media (orientation: portrait) {
+  #app::before { background: radial-gradient(ellipse 120% 26% at 50% 50%, color-mix(in srgb, var(--bg) 70%, transparent) 0%, color-mix(in srgb, var(--bg) 35%, transparent) 55%, transparent 100%); }
+  #app[data-screen="game"]::before, #app[data-screen="end"]::before { background: none; }
+  .preview { min-height: 30vh; }
+  .panel { background: color-mix(in srgb, var(--bg) 74%, transparent); }
+}

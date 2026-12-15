@@ -5,24 +5,13 @@ import { STORY, INVITE, FONTS, SLOGAN, TONES, STEPS } from './data.js';
 import { THEMES, DEFAULT_THEME } from './themes.js';
 import { loadKitFonts } from './kit.js';
 import { sendResponse } from './api.js';
-import { createMusic } from './music.js';
+import { createMusic } from './music.js?v=3';
 import { voiceSupported, startDictation } from './voice.js';
 
 const $ = (sel) => document.querySelector(sel);
 const app = $('#app');
+const music = createMusic($('#music'), $('#sound'));
 const scene = createScene($('#gl'));
-// La musique part au clic sur « Lancer ». Si le fichier finit de se charger après ce clic, elle part à ce moment-là.
-let music = null;
-let musicWanted = false;
-createMusic($('#sound')).then((player) => {
-  music = player;
-  if (musicWanted) music.start();
-});
-
-function startMusic() {
-  musicWanted = true;
-  if (music) music.start();
-}
 
 let fonts = FONTS;
 let stopDictation = null;
@@ -272,7 +261,7 @@ function togglePick(key, index) {
 }
 
 const actions = {
-  open: () => { startMusic(); update({ screen: 'story', story: 0 }); },
+  open: () => { music.start(); update({ screen: 'story', story: 0 }); },
   'next-story': () => (state.story < STORY.length - 1 ? update({ story: state.story + 1 }) : update({ screen: 'intro' })),
   game: () => update({ screen: 'game', step: 0 }),
   'prev-step': () => (state.step > 0 ? update({ step: state.step - 1 }) : update({ screen: 'intro' })),

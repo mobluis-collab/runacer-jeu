@@ -1,7 +1,7 @@
 // Enchaînement des écrans : porte, histoire, logo, jeu, version finale.
 import { createScene } from './scene.js';
 import { STICKS } from './sticks.js';
-import { STORY, INVITE, PALETTES, FONTS, SLOGANS, TONES, STEPS } from './data.js';
+import { STORY, INVITE, PALETTES, FONTS, SLOGAN, TONES, STEPS } from './data.js';
 import { loadKitFonts } from './kit.js';
 import { sendResponse } from './api.js';
 import { createMusic } from './music.js';
@@ -25,7 +25,7 @@ function startMusic() {
 
 let fonts = FONTS;
 let stopDictation = null;
-let state = { screen: 'gate', story: 0, step: 0, palette: 0, font: 0, sticks: 0, slogan: 0, tone: 0, name: '', idea: '', sent: 'idle' };
+let state = { screen: 'gate', story: 0, step: 0, palette: 0, font: 0, sticks: 0, tone: 0, name: '', idea: '', sent: 'idle' };
 
 function update(patch) {
   state = { ...state, ...patch };
@@ -50,7 +50,7 @@ function wordStyle(font) {
 function lockup({ slogan = true, mode = '' } = {}) {
   return `<div class="lock"><div class="word" style="${wordStyle(fonts[state.font])}">Runacer</div>` +
     sticksSvg(state.sticks, mode) +
-    (slogan ? `<p class="slogan"><span>${SLOGANS[state.slogan]}</span></p>` : '') + '</div>';
+    (slogan ? `<p class="slogan"><span>${SLOGAN}</span></p>` : '') + '</div>';
 }
 
 function applyTheme() {
@@ -70,11 +70,10 @@ function option(key, index, inner, extra = '') {
 
 const optionRenderers = {
   palette: () => PALETTES.map((p, i) => option('palette', i,
-    `<span class="chips"><i style="background:${p.bg}"></i><i style="background:${p.fg}"></i><i style="background:${p.acc}"></i></span>${p.name}`)).join(''),
+    `<span class="chips"><i style="background:${p.bg}"></i><i style="background:${p.fg}"></i><i style="background:${p.acc}"></i></span><small>${p.name}</small>`)).join(''),
   font: () => fonts.map((f, i) => option('font', i,
     `<span class="sample" style="${wordStyle(f)}">Runacer</span><small>${f.name}</small>`)).join(''),
   sticks: () => STICKS.map((s, i) => option('sticks', i, `${sticksSvg(i)}<small>${s.name}</small>`)).join(''),
-  slogan: () => SLOGANS.map((s, i) => option('slogan', i, s, 'wide')).join(''),
   tone: () => TONES.map((t, i) => option('tone', i, `${t.name}<small>${t.desc}</small>`, 'wide')).join(''),
   idea: () => `<label class="field">Ton prénom<input id="name" maxlength="40" autocomplete="given-name" value="${escapeHtml(state.name)}"></label>
     <label class="field">Ton idée<textarea id="idea" rows="4" maxlength="1500" placeholder="Ce que tu changerais, ce qui manque, ce qui te gêne...">${escapeHtml(state.idea)}</textarea></label>
@@ -89,7 +88,7 @@ function answers() {
     palette: PALETTES[state.palette].name,
     font: fonts[state.font].name,
     sticks: `${STICKS[state.sticks].id} ${STICKS[state.sticks].name}`,
-    slogan: SLOGANS[state.slogan],
+    slogan: SLOGAN,
     tone: TONES[state.tone].name,
     name: state.name,
     idea: state.idea,
@@ -98,7 +97,7 @@ function answers() {
 
 function summary() {
   const a = answers();
-  const lines = ['RUNACER, ma version', `Couleur : ${a.palette}`, `Police : ${a.font}`, `Bâtons : ${a.sticks}`, `Phrase : ${a.slogan}`, `Ton : ${a.tone}`];
+  const lines = ['RUNACER, ma version', `Couleur : ${a.palette}`, `Police : ${a.font}`, `Bâtons : ${a.sticks}`, `Ton : ${a.tone}`];
   if (a.name.trim()) lines.push(`De la part de : ${a.name.trim()}`);
   if (a.idea.trim()) lines.push(`Mon idée : ${a.idea.trim()}`);
   return lines.join('\n');
@@ -138,10 +137,20 @@ const screens = {
     <p class="hint" id="status" role="status">${SEND_STATUS[state.sent]}</p></div>`,
 };
 
+let lastView = '';
+
 function render() {
   applyTheme();
+  // Un choix dans une longue liste redessine l'écran : on garde l'endroit où l'ami avait fait défiler.
+  const view = `${state.screen}:${state.step}`;
+  const listScroll = view === lastView ? app.querySelector('.opts')?.scrollTop ?? 0 : 0;
+  const pageScroll = view === lastView ? app.scrollTop : 0;
+  lastView = view;
   app.dataset.screen = state.screen;
   app.innerHTML = screens[state.screen]();
+  const list = app.querySelector('.opts');
+  if (list) list.scrollTop = listScroll;
+  app.scrollTop = pageScroll;
 }
 
 function toggleDictation() {

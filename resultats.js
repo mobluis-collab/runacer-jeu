@@ -3,7 +3,7 @@
 import { listResponses } from './api.js';
 
 const CODE_KEY = 'runacer-code';
-const CATEGORIES = [['palette', 'Couleur'], ['font', 'Police'], ['sticks', 'Bâtons'], ['slogan', 'Phrase'], ['tone', 'Ton']];
+const CATEGORIES = [['palette', 'Couleur'], ['font', 'Police'], ['sticks', 'Bâtons'], ['tone', 'Ton']];
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -47,7 +47,6 @@ function renderRow(row) {
   const date = new Date(row.created_at).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' });
   card.append(el('h3', '', row.name || 'Sans prénom'), el('p', 'meta', date));
   card.append(el('p', 'picks', [row.palette, row.font, row.sticks, row.tone].join(' / ')));
-  card.append(el('p', 'quote', row.slogan));
   if (row.idea) card.append(el('p', 'idea', row.idea));
   return card;
 }

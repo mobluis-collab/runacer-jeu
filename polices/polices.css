@@ -28,3 +28,29 @@
   --f-heading-large:        "heading-wide", sans-serif;
   --f-heading-ultra-large:  "heading-ultrawide", sans-serif;
 }
+
+/* Police des titres et des phrases du site.
+   Par défaut : Parkway Motel, en minuscules (écriture attachée :
+   illisible en majuscules), affichée un peu plus grand.
+   Autres versions, pour comparer :
+   - ?version=beosans : LTR BeoSans Hard r21 Bold (une seule graisse dans
+     le kit, 400 ; la graisse 700 ferait un faux gras) ;
+   - ?version=coeur : Heading Now Ultrawide gras. */
+:root {
+  --titre: "parkway-motel", "Space Mono", monospace;
+  --titre-graisse: 500;
+  --titre-echelle: 1.15;
+  --titre-casse: none;
+}
+:root[data-version="beosans"] {
+  --titre: "ltr-beosans-hard-r21-bold", "Space Mono", monospace;
+  --titre-graisse: 400;
+  --titre-echelle: 1;
+  --titre-casse: uppercase;
+}
+:root[data-version="coeur"] {
+  --titre: "heading-ultrawide", "Space Mono", monospace;
+  --titre-graisse: 700;
+  --titre-echelle: .72;
+  --titre-casse: uppercase;
+}

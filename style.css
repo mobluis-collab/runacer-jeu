@@ -44,7 +44,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .opts.k-tone, .opts.k-idea { grid-template-columns: 1fr; }
 .opt { border: 1px solid color-mix(in srgb, var(--fg) 28%, transparent); padding: 12px 10px; min-height: 64px; display: grid; gap: 6px; justify-items: center; align-content: center; text-align: center; font-size: 13px; transition: border-color .15s, background .15s; }
 .opt.wide { justify-items: start; text-align: left; padding: 14px; }
-.opt:hover { border-color: var(--fg); }
+.opt { touch-action: manipulation; }
+@media (hover: hover) { .opt:hover { border-color: var(--fg); } }
 .opt.on { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 22%, transparent); box-shadow: inset 0 0 0 1px var(--acc); }
 .opt small { font-size: 11px; opacity: .7; letter-spacing: .04em; }
 .opt .sample { font-size: 20px; line-height: 1.25; white-space: nowrap; }

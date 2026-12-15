@@ -74,7 +74,7 @@ function applyTheme() {
 
 function option(key, index, inner, extra = '', style = '') {
   const on = state.picks[key].includes(index);
-  const shown = state[key] === index;
+  const shown = on && state[key] === index;
   return `<button class="opt ${extra}${on ? ' on' : ''}${shown ? ' shown' : ''}" data-key="${key}" data-index="${index}" aria-pressed="${on}" style="${style}">${inner}</button>`;
 }
 
@@ -167,7 +167,7 @@ const screens = {
     const step = STEPS[state.step];
     return `<div class="game"><div class="preview">${lockup()}</div>
       <div class="panel"><p class="count">${state.step + 1} / ${STEPS.length}</p>
-      <h2>${step.title}</h2><p class="hint">${step.hint}</p>${step.key === 'idea' ? '' : `<p class="multi">Tu peux en choisir plusieurs. ${state.picks[step.key].length} retenu${state.picks[step.key].length > 1 ? 's' : ''}.</p>`}
+      <h2>${step.title}</h2><p class="hint">${step.hint}</p>${step.key === 'idea' ? '' : `<p class="multi" role="status">${pickCount(step.key)}</p>`}
       <div class="opts k-${step.key}">${optionRenderers[step.key]()}</div>
       <div class="nav"><button class="ghost" data-go="prev-step">Retour</button>
       <button class="go" data-go="next-step">${state.step === STEPS.length - 1 ? 'Voir ma version' : 'Suivant'}</button></div></div></div>`;
@@ -184,7 +184,7 @@ let lastView = '';
 
 function render() {
   applyTheme();
-  // Un choix dans une longue liste redessine l'écran : on garde l'endroit où l'ami avait fait défiler.
+  // Quand les polices Adobe arrivent, le même écran peut être redessiné.
   const view = `${state.screen}:${state.step}`;
   const listScroll = view === lastView ? app.querySelector('.opts')?.scrollTop ?? 0 : 0;
   const pageScroll = view === lastView ? app.scrollTop : 0;
@@ -245,12 +245,30 @@ async function send() {
   }
 }
 
+function pickCount(key) {
+  const count = state.picks[key].length;
+  return `Tu peux en choisir plusieurs. ${count} retenu${count > 1 ? 's' : ''}.`;
+}
+
 /** Un toucher retient le choix et le montre ; un second toucher l'enlève. */
 function togglePick(key, index) {
   const current = state.picks[key];
-  const next = current.includes(index) ? current.filter((i) => i !== index) : [...current, index];
-  const shown = next.includes(index) ? index : next.at(-1) ?? state[key];
-  update({ [key]: shown, picks: { ...state.picks, [key]: next }, sent: 'idle' });
+  const wasPicked = current.includes(index);
+  const next = wasPicked ? current.filter((i) => i !== index) : [...current, index];
+  const shown = !wasPicked ? index : index === state[key] ? next.at(-1) ?? state[key] : state[key];
+  state = { ...state, [key]: shown, picks: { ...state.picks, [key]: next }, sent: 'idle' };
+
+  applyTheme();
+  app.querySelector('.preview').innerHTML = lockup();
+  app.querySelector('.multi').textContent = pickCount(key);
+  // Conserver les boutons en place garde le focus et la position dans la liste.
+  for (const button of app.querySelectorAll('.opt')) {
+    const optionIndex = Number(button.dataset.index);
+    const on = next.includes(optionIndex);
+    button.classList.toggle('on', on);
+    button.classList.toggle('shown', on && optionIndex === shown);
+    button.setAttribute('aria-pressed', String(on));
+  }
 }
 
 const actions = {

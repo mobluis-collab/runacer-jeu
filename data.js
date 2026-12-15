@@ -3,9 +3,10 @@
 export const STORY = [
   "Il existe mille façons d'être dans l'excès.",
   "Dans l'amour, le travail, la fête, le sport… et bien d'autres encore.",
-  'Mais au fond, ces excès se rangent en deux catégories.',
-  "Ceux qui te détruisent. La drogue, l'alcool : ta vie, tes relations, ta psyché.",
-  "Et ceux qui te reconstruisent. Qui te donnent confiance, te rendent capable de tout, t'aident à réaliser tes rêves.",
+  'Et toi, tu as toujours été là-dedans.',
+  'Ça ne changera pas. Et tant mieux.',
+  "Mais ce qui peut changer, c'est où tes excès t'emmènent.",
+  "Et si, au lieu d'y laisser ta santé, tes proches et ta psyché, ils te rendaient plus fort ?",
   'Runnacer. Courir pour renaître.',
 ];
 

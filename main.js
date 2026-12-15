@@ -1,7 +1,7 @@
 // Enchaînement des écrans : porte, histoire, logo, jeu, version finale.
 import { createScene } from './scene.js';
 import { STICKS } from './sticks.js';
-import { STORY, INVITE, FONTS, SLOGAN, TONES, STEPS } from './data.js?v=3';
+import { STORY, INVITE, FONTS, SLOGAN, TONES, STEPS } from './data.js?v=4';
 import { THEMES, DEFAULT_THEME } from './themes.js';
 import { loadKitFonts } from './kit.js';
 import { sendResponse } from './api.js';

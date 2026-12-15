@@ -39,8 +39,12 @@
 :root {
   --titre: "parkway-motel", "Space Mono", monospace;
   --titre-graisse: 500;
-  --titre-echelle: 1.15;
+  --titre-echelle: 1;
   --titre-casse: none;
+}
+/* Sur grand écran, Parkway Motel paraît énorme et très grasse : on la réduit. */
+@media (min-width: 700px) {
+  :root { --titre-echelle: .6; }
 }
 :root[data-version="beosans"] {
   --titre: "ltr-beosans-hard-r21-bold", "Space Mono", monospace;

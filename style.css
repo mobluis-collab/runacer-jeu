@@ -94,7 +94,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 
 /* Histoire : tapée lettre après lettre, dans la police du logo. */
 .line.hand { font-family: var(--titre); font-weight: var(--titre-graisse); text-transform: var(--titre-casse); letter-spacing: 0; font-size: calc(clamp(22px, 4.6vw, 50px) * var(--titre-echelle)); line-height: 1.25; max-width: 24ch; animation: none; text-shadow: 0 0 .2em var(--bg), 0 0 .5em var(--bg), 0 .03em 1em var(--bg), 0 0 1.6em var(--bg); }
-.hand .w { display: inline-block; white-space: nowrap; }
+.hand .w { display: inline-block; white-space: nowrap; font-weight: inherit; }
 .hand i { display: inline-block; font-style: normal; opacity: 0; animation: ink .01s linear forwards; animation-delay: calc(var(--n) * 26ms); }
 @keyframes ink { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hand i { animation: none; opacity: 1; } }

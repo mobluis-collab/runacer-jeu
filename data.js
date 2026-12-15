@@ -24,8 +24,20 @@ export const FONTS = [
   { id: 'anton', name: 'Affiche', css: "'Anton', sans-serif", weight: 400, upper: true, track: '0.01em', size: 1.22 },
   { id: 'bodoni', name: 'Seattle', css: "'Bodoni Moda', serif", weight: 900, upper: true, track: '-0.05em', size: 1.02 },
   { id: 'pirata', name: 'Cuir', css: "'Pirata One', serif", weight: 400, upper: false, track: '0.01em', size: 1.3 },
+  { id: 'fraktur', name: 'Gothique', css: "'UnifrakturCook', serif", weight: 700, upper: false, track: '0', size: 1.3 },
+  { id: 'metal', name: 'Métal', css: "'Metal Mania', serif", weight: 400, upper: false, track: '0.01em', size: 1.15 },
+  { id: 'rocker', name: 'Rocker', css: "'New Rocker', serif", weight: 400, upper: false, track: '0', size: 1.15 },
   { id: 'marker', name: 'Marqueur', css: "'Permanent Marker', cursive", weight: 400, upper: false, track: '0', size: 1.05 },
+  { id: 'salt', name: 'Griffé', css: "'Rock Salt', cursive", weight: 400, upper: false, track: '0', size: 0.74 },
+  { id: 'graff', name: 'Graff', css: "'Sedgwick Ave Display', cursive", weight: 400, upper: false, track: '0', size: 1.2 },
+  { id: 'spray', name: 'Bombe', css: "'Rubik Spray Paint', sans-serif", weight: 400, upper: true, track: '-0.02em', size: 0.86 },
+  { id: 'worn', name: 'Usé', css: "'Rubik Distressed', sans-serif", weight: 400, upper: true, track: '-0.02em', size: 0.86 },
+  { id: 'stencil', name: 'Pochoir', css: "'Black Ops One', sans-serif", weight: 400, upper: true, track: '0', size: 0.92 },
+  { id: 'type', name: 'Machine', css: "'Special Elite', monospace", weight: 400, upper: true, track: '0', size: 0.98 },
+  { id: 'tour', name: 'Tournée', css: "'Staatliches', sans-serif", weight: 400, upper: true, track: '0.02em', size: 1.22 },
   { id: 'slab', name: 'Stade', css: "'Alfa Slab One', serif", weight: 400, upper: true, track: '-0.02em', size: 0.92 },
+  { id: 'rye', name: 'Saloon', css: "'Rye', serif", weight: 400, upper: true, track: '0', size: 0.86 },
+  { id: 'neon', name: 'Néon', css: "'Monoton', sans-serif", weight: 400, upper: true, track: '0', size: 0.8 },
 ];
 
 export const SLOGANS = [
@@ -46,7 +58,7 @@ export const TONES = [
 
 export const STEPS = [
   { key: 'palette', title: 'Quelle couleur ?', hint: 'Touche une couleur : tout change autour de toi.' },
-  { key: 'font', title: 'Quelle police ?', hint: 'Le nom de la marque, écrit de six façons.' },
+  { key: 'font', title: 'Quelle police ?', hint: 'Le nom de la marque dans toutes ses tenues. Fais défiler.' },
   { key: 'sticks', title: 'Quels bâtons ?', hint: 'Six traits sur un mur : un par jour tenu.' },
   { key: 'slogan', title: 'Quelle phrase ?', hint: 'Celle que tu porterais sur un t-shirt.' },
   { key: 'tone', title: 'Quel ton ?', hint: 'Comment la marque doit te parler.' },

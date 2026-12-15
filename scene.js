@@ -60,10 +60,10 @@ export function createScene(canvas) {
   const uniforms = {
     uAccent: { value: hexToVec3('#c1121f') },
     uTint: { value: 0 },
-    uDim: { value: 0.68 },
+    uDim: { value: 0.46 },
     uDepth: { value: DEPTH },
   };
-  const target = { tint: 0, dim: 0.68 };
+  const target = { tint: 0, dim: 0.46 };
   const pointer = { x: 0, y: 0 };
   let speed = CRUISE_SPEED;
   let spread = 1;
@@ -134,7 +134,7 @@ export function createScene(canvas) {
     /** mode : 'story' (photos en couleurs) ou 'game' (photos teintées, plus sombres). */
     setMode(mode) {
       target.tint = mode === 'game' ? 0.92 : 0;
-      target.dim = mode === 'game' ? 0.5 : 0.68;
+      target.dim = mode === 'game' ? 0.36 : 0.46;
     },
     setColors(bg, accent) {
       renderer.setClearColor(new THREE.Color().setRGB(...hexToVec3(bg).toArray(), THREE.SRGBColorSpace));

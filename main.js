@@ -2,10 +2,12 @@
 import { createScene } from './scene.js';
 import { STICKS } from './sticks.js';
 import { STORY, PALETTES, FONTS, SLOGANS, TONES, STEPS } from './data.js';
+import { loadKitFonts } from './kit.js';
 
 const $ = (sel) => document.querySelector(sel);
 const scene = createScene($('#gl'));
 
+let fonts = FONTS;
 let state = { screen: 'intro', story: 0, step: 0, palette: 0, font: 0, sticks: 0, slogan: 0, tone: 0, name: '', idea: '' };
 
 function update(patch) {
@@ -25,10 +27,10 @@ function wordStyle(font) {
 }
 
 function lockup({ slogan = true, animated = false } = {}) {
-  const font = FONTS[state.font];
+  const font = fonts[state.font];
   return `<div class="lock"><div class="word" style="${wordStyle(font)}">Runacer</div>` +
     sticksSvg(state.sticks, animated) +
-    (slogan ? `<p class="slogan">${SLOGANS[state.slogan]}</p>` : '') + '</div>';
+    (slogan ? `<p class="slogan"><span>${SLOGANS[state.slogan]}</span></p>` : '') + '</div>';
 }
 
 function applyTheme() {
@@ -49,7 +51,7 @@ function option(key, index, inner, extra = '') {
 const optionRenderers = {
   palette: () => PALETTES.map((p, i) => option('palette', i,
     `<span class="chips"><i style="background:${p.bg}"></i><i style="background:${p.fg}"></i><i style="background:${p.acc}"></i></span>${p.name}`)).join(''),
-  font: () => FONTS.map((f, i) => option('font', i,
+  font: () => fonts.map((f, i) => option('font', i,
     `<span class="sample" style="${wordStyle(f)}">Runacer</span><small>${f.name}</small>`)).join(''),
   sticks: () => STICKS.map((s, i) => option('sticks', i, `${sticksSvg(i)}<small>${s.name}</small>`)).join(''),
   slogan: () => SLOGANS.map((s, i) => option('slogan', i, s, 'wide')).join(''),
@@ -66,7 +68,7 @@ function summary() {
   const lines = [
     'RUNACER, ma version',
     `Couleur : ${PALETTES[state.palette].name}`,
-    `Police : ${FONTS[state.font].name}`,
+    `Police : ${fonts[state.font].name}`,
     `Bâtons : ${STICKS[state.sticks].id} ${STICKS[state.sticks].name}`,
     `Phrase : ${SLOGANS[state.slogan]}`,
     `Ton : ${TONES[state.tone].name}`,
@@ -78,10 +80,10 @@ function summary() {
 
 const screens = {
   intro: () => `<div class="center">${lockup({ slogan: false, animated: true })}
-    <p class="tag">Courir pour renaître</p>
+    <p class="tag"><span>Courir pour renaître</span></p>
     <button class="go" data-go="story">Entrer</button></div>`,
   story: () => `<div class="center"><p class="count">${state.story + 1} / ${STORY.length}</p>
-    <h1 class="line">${STORY[state.story]}</h1>
+    <h1 class="line"><span>${STORY[state.story]}</span></h1>
     <button class="go" data-go="next-story">${state.story === STORY.length - 1 ? 'Jouer' : 'Suite'}</button></div>`,
   game: () => {
     const step = STEPS[state.step];
@@ -161,3 +163,12 @@ $('#app').addEventListener('input', (event) => {
 });
 
 render();
+
+// Les polices ajoutées au projet Adobe Fonts rejoignent la liste toutes seules.
+loadKitFonts(FONTS)
+  .then((extra) => {
+    if (extra.length === 0) return;
+    fonts = [...FONTS, ...extra];
+    render();
+  })
+  .catch((error) => console.error('Polices Adobe non chargées, le jeu continue avec les autres.', error));

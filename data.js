@@ -2,11 +2,13 @@
 
 export const STORY = [
   "Il existe des centaines de façons d'être dans l'excès.",
-  'Les relations. Le travail. La fête. Le sport.',
-  'Elles se distinguent en deux catégories.',
-  'Celle qui détruit. Ta vie, ta psyché, ton entourage.',
-  'Et celle qui te reconstruit. Le sport. Le running.',
+  'On peut être excessif dans ses relations, dans le travail, dans la fête, dans le sport, dans sa consommation.',
+  'Mais tous ces excès se distinguent en deux catégories.',
+  'Il y a ceux qui détruisent ta vie, ton entourage, ta psyché.',
+  "Et il y a ceux qui peuvent te reconstruire, t'aider à gagner confiance en toi, à aller au bout de tes projets.",
 ];
+
+export const INVITE = 'Aide-moi à choisir sa couleur, sa police et son ton.';
 
 export const PALETTES = [
   { id: 'sang', name: 'Sang', bg: '#0b0b0a', fg: '#ebe4cf', acc: '#c1121f' },

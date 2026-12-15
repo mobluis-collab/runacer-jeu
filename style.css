@@ -94,7 +94,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 
 /* Histoire : tapée lettre après lettre, dans la police du logo. */
 .line.hand { font-family: var(--titre); font-weight: var(--titre-graisse); text-transform: var(--titre-casse); letter-spacing: 0; font-size: calc(clamp(22px, 4.6vw, 50px) * var(--titre-echelle)); line-height: 1.25; max-width: 24ch; animation: none; text-shadow: 0 0 .2em var(--bg), 0 0 .5em var(--bg), 0 .03em 1em var(--bg), 0 0 1.6em var(--bg); }
-.hand .w { display: inline-block; white-space: nowrap; font-weight: 700; }
+.hand .w { display: inline-block; white-space: nowrap; }
 .hand i { display: inline-block; font-style: normal; opacity: 0; animation: ink .01s linear forwards; animation-delay: calc(var(--n) * 26ms); }
 @keyframes ink { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hand i { animation: none; opacity: 1; } }
@@ -102,12 +102,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .opt.swatch small { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 9px; letter-spacing: 0; }
 .opts { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--fg) 60%, transparent) transparent; }
 
-/* Le fond d'une lettre apparaît avec elle. */
-.line.hand { text-shadow: none; line-height: 1.5; }
-.hand .w { margin: 0 -.03em; }
-.hand i { background: var(--bg); padding-block: .06em; }
-.hand i:first-child { padding-inline-start: .24em; }
-.hand i:last-child { padding-inline-end: .24em; }
+/* Derrière le récit : une zone floutée aux bords fondus, au lieu de bandes noires. */
+.line.hand { text-shadow: 0 0 .35em color-mix(in srgb, var(--bg) 60%, transparent); line-height: 1.5; position: relative; isolation: isolate; }
+.line.hand::before { content: ""; position: absolute; inset: -.9em -1.4em; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 38%, transparent);
+  backdrop-filter: blur(14px) saturate(.8); -webkit-backdrop-filter: blur(14px) saturate(.8);
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); }
 /* Téléphone : le voile ne couvre qu'une bande derrière le texte, pour laisser voir les photos. */
 @media (orientation: portrait) {
   #app::before { background: radial-gradient(ellipse 120% 26% at 50% 50%, color-mix(in srgb, var(--bg) 70%, transparent) 0%, color-mix(in srgb, var(--bg) 35%, transparent) 55%, transparent 100%); }

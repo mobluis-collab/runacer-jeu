@@ -1,11 +1,11 @@
 // Contenu de la présentation : tout ce que les amis lisent et choisissent.
 
 export const STORY = [
-  'Il y a deux façons de se faire mal.',
-  'Celle qui détruit. Celle qui reconstruit.',
-  "On garde tout : la nuit, la bande, l'envie d'aller trop loin.",
-  'On change juste de dose.',
-  'Le running ne sauve pas tout. Mais il peut te sauver.',
+  'Il existe des centaines de façons de se faire du mal.',
+  "L'alcool. La cocaïne. La fête. L'amour. Le sport. La fatigue.",
+  'Elles se distinguent en deux catégories.',
+  'Celles qui détruisent. Celles qui reconstruisent.',
+  'À toi de choisir la tienne.',
 ];
 
 export const INVITE = 'Maintenant, aide-moi à lui donner une gueule.';

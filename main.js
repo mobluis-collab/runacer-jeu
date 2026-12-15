@@ -1,7 +1,7 @@
 // Enchaînement des écrans : porte, histoire, logo, jeu, version finale.
 import { createScene } from './scene.js';
 import { STICKS } from './sticks.js';
-import { STORY, INVITE, PALETTES, FONTS, SLOGANS, TONES, STEPS } from './data.js';
+import { STORY, PALETTES, FONTS, SLOGANS, TONES, STEPS } from './data.js';
 import { loadKitFonts } from './kit.js';
 import { sendResponse } from './api.js';
 import { createMusic } from './music.js';
@@ -119,7 +119,6 @@ const screens = {
     <button class="go" data-go="next-story">Suite</button></div>`,
   intro: () => `<div class="center">${lockup({ slogan: false, mode: 'draw' })}
     <p class="tag"><span>Courir pour renaître</span></p>
-    <p class="hint invite"><span>${INVITE}</span></p>
     <button class="go" data-go="game">Jouer</button></div>`,
   game: () => {
     const step = STEPS[state.step];

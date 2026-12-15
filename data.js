@@ -8,8 +8,6 @@ export const STORY = [
   'À toi de choisir la tienne.',
 ];
 
-export const INVITE = 'Maintenant, aide-moi à lui donner une gueule.';
-
 export const PALETTES = [
   { id: 'sang', name: 'Sang', bg: '#0b0b0a', fg: '#ebe4cf', acc: '#c1121f' },
   { id: 'acide', name: 'Acide', bg: '#0c0c0b', fg: '#ebe4cf', acc: '#c9d53a' },

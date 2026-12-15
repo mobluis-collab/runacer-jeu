@@ -72,5 +72,4 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 @keyframes pulse { 50% { opacity: .55; } }
 .go:disabled { opacity: .55; cursor: default; filter: none; }
 @media (prefers-reduced-motion: reduce) { .mic.live { animation: none; } }
-.invite { text-transform: none; letter-spacing: .04em; font-size: 14px; opacity: 1; }
-.invite span { background: var(--bg); padding: .35em .7em; }
+

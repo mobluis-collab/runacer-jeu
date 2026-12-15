@@ -64,7 +64,7 @@ export const SLOGAN = 'Courir pour renaître.';
 export const TONES = [
   { id: 'cru', name: 'Sombre et cru', desc: 'On dit les choses comme elles sont.' },
   { id: 'insolent', name: 'Insolent et drôle', desc: "On rigole de tout, surtout de nous." },
-  { id: 'fier', name: 'Fier et fédérateur', desc: 'Une bande, un blouson, un cri.' },
+  { id: 'fier', name: 'Fier et fédérateur', desc: 'Une bande, un blason, un cri.' },
   { id: 'pudique', name: 'Pudique', desc: 'Peu de mots, beaucoup de silence.' },
 ];
 

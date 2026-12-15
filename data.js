@@ -1,11 +1,11 @@
 // Contenu de la présentation : tout ce que les amis lisent et choisissent.
 
 export const STORY = [
-  "Il existe des centaines de façons d'être dans l'excès.",
-  'On peut être excessif dans ses relations, dans le travail, dans la fête, dans le sport ou bien dans sa consommation de produits.',
-  'Mais dans tous ces excès se distinguent deux catégories.',
-  'Il y a ceux qui détruisent ta vie, ton entourage, ta psyché.',
-  "Et il y a ceux qui peuvent t'aider à te reconstruire, à gagner confiance en toi et à réaliser tes rêves.",
+  "Il existe mille façons d'être dans l'excès.",
+  "Dans l'amour, le travail, la fête, le sport. Ou dans ce qu'on s'envoie.",
+  "Mais au fond, il n'y en a que deux sortes.",
+  'Celles qui te détruisent : ta vie, tes proches, ta tête.',
+  'Et celles qui te reconstruisent : ta confiance, ton corps, tes rêves.',
 ];
 
 export const INVITE = 'Aide-moi à choisir sa couleur, sa police et son ton.';

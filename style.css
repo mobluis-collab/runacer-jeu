@@ -135,3 +135,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
   font-size: clamp(22px, 3.2vw, 38px); line-height: 1.35; max-width: 19em; }
 /* Lettres en ligne (et non en blocs) : l'espacement naturel entre lettres est gardé. */
 .hand i { display: inline; }
+/* Téléphone : de l'air sur les côtés, la phrase passe sur deux lignes au lieu de toucher les bords. */
+.line.hand { max-width: min(19em, calc(100vw - 64px)); }
+/* Compteur lisible même sur les photos. */
+.count { text-shadow: 0 0 .4em var(--bg), 0 0 1em var(--bg), 0 0 1.6em var(--bg); }

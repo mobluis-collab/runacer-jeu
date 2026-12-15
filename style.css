@@ -129,3 +129,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .tag { position: relative; isolation: isolate; }
 .tag span { background: none; padding: 0; text-shadow: 0 0 .35em color-mix(in srgb, var(--bg) 60%, transparent); }
 .go { font-family: var(--titre); font-weight: var(--titre-graisse); text-transform: var(--titre-casse); letter-spacing: .02em; font-size: 22px; padding: 12px 30px; }
+
+/* Récit d'ouverture : police de lecture, en minuscules, taille raisonnable. */
+.line.hand { font-family: var(--recit); font-weight: var(--recit-graisse); text-transform: none; letter-spacing: -.01em;
+  font-size: clamp(22px, 3.2vw, 38px); line-height: 1.35; max-width: 19em; }
+/* Lettres en ligne (et non en blocs) : l'espacement naturel entre lettres est gardé. */
+.hand i { display: inline; }

@@ -58,3 +58,9 @@
   --titre-echelle: .72;
   --titre-casse: uppercase;
 }
+
+/* Police du récit d'ouverture : Inter, simple et facile à lire (Google Fonts). */
+:root {
+  --recit: "Inter", system-ui, sans-serif;
+  --recit-graisse: 500;
+}

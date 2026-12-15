@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Runacer / réponses</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://use.typekit.net/ngj6lqx.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0b0b0a; --fg: #ebe4cf; --acc: #c1121f; --line: #2b2925; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--fg); font: 400 14px/1.5 "Space Mono", monospace; padding: 32px 16px 64px; }
+  main { max-width: 980px; margin: 0 auto; display: grid; gap: 18px; }
+  h1 { font: 700 clamp(28px, 6vw, 48px)/1 "t26-carbon", monospace; text-transform: uppercase; }
+  h2 { font: 700 13px "Space Mono", monospace; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+  h2.section { margin-top: 14px; }
+  form { display: flex; flex-wrap: wrap; gap: 8px; }
+  input { font: inherit; font-size: 16px; color: var(--fg); background: #ffffff10; border: 1px solid #ffffff40; padding: 12px; flex: 1 1 220px; }
+  button { font: 700 13px "Space Mono", monospace; letter-spacing: .12em; text-transform: uppercase; background: var(--acc); color: var(--bg); border: 0; padding: 14px 20px; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { border: 1px solid var(--line); background: #131211; padding: 16px; }
+  .bar { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 7px 8px; margin-top: 4px; overflow: hidden; }
+  .bar i { position: absolute; inset: 0 auto 0 0; background: var(--acc); opacity: .35; }
+  .bar .label, .bar b { position: relative; }
+  .answer { display: grid; gap: 4px; }
+  .answer h3 { font: 700 18px "t26-carbon", monospace; text-transform: uppercase; }
+  .meta { opacity: .6; font-size: 12px; }
+  .picks { color: var(--acc); filter: brightness(1.5); font-size: 13px; }
+  .idea { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); white-space: pre-wrap; overflow-wrap: anywhere; }
+  #status { min-height: 1.5em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Les réponses</h1>
+  <form id="gate">
+    <input id="code" type="password" autocomplete="current-password" placeholder="Ton code" aria-label="Code de lecture">
+    <button type="submit">Voir</button>
+  </form>
+  <p id="status" role="status"></p>
+  <p id="count"></p>
+  <div><button id="reload" type="button" hidden>Actualiser</button></div>
+  <div id="out"></div>
+</main>
+<script type="module" src="resultats.js"></script>
+</body>
+</html>

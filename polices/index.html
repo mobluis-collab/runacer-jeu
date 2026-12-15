@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polices Runnacer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://use.typekit.net/ngj6lqx.css">
+<link rel="stylesheet" href="polices.css">
+<style>
+  :root { --bg: #f2efe8; --fg: #111; --mute: #8a857c; --line: #d9d4c9; --accent: #d7261e; }
+  :root[data-theme="sombre"] { --bg: #0d0d0d; --fg: #f2efe8; --mute: #7a766f; --line: #2a2a2a; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif; transition: background .3s, color .3s; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  header h1 { font-family: "t26-carbon", sans-serif; font-weight: 700; text-transform: uppercase; font-size: 20px; margin-right: auto; }
+  header input { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); background: transparent; color: var(--fg); width: 160px; }
+  header button { font: inherit; font-size: 13px; padding: 8px 12px; border: 1px solid var(--fg); background: transparent; color: var(--fg); cursor: pointer; text-transform: uppercase; letter-spacing: .06em; }
+  header button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  header input[type="range"] { width: 110px; padding: 0; border: 0; accent-color: var(--accent); }
+  main { padding: 0 16px 60px; max-width: 1400px; margin: 0 auto; }
+  h2 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-weight: 400; margin: 40px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+  .carte { border-bottom: 1px solid var(--line); padding: 22px 4px 14px; cursor: pointer; min-width: 0; }
+  .carte:hover .mot { color: var(--accent); }
+  .mot { font-size: var(--taille, 72px); line-height: 1.1; overflow-wrap: anywhere; transition: color .15s; }
+  .infos { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--mute); }
+  .infos code { font-family: ui-monospace, monospace; font-size: 11px; }
+  .copie { color: var(--accent); }
+  .maj .mot { text-transform: uppercase; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Polices</h1>
+  <input id="texte" value="Runnacer" aria-label="Texte affiché" maxlength="40">
+  <input id="taille" type="range" min="32" max="160" value="72" aria-label="Taille">
+  <button id="maj" aria-pressed="false">Majuscules</button>
+  <button id="theme" aria-pressed="false">Sombre</button>
+</header>
+<main id="liste"></main>
+
+<script>
+// Chaque famille du kit, avec les graisses (et italiques « i ») qu'il contient.
+const FAMILLES = [
+  { groupe: "T26 Carbon", polices: [["t26-carbon", "400 400i 700 700i"]] },
+  { groupe: "Parkway", polices: [["parkway-hotel", "500"], ["parkway-motel", "500"]] },
+  { groupe: "Zoologic", polices: [["zoologic-style-one", "200"], ["zoologic-style-two", "400"], ["zoologic-style-three", "600"]] },
+  { groupe: "Zingiber", polices: [["zingiber-std", "400"]] },
+  { groupe: "Differently", polices: [["differently", "100 300 400 500 700"]] },
+  { groupe: "Heading Now", polices: [
+    ["heading-ultracompressed", "400 700"], ["heading-compressed", "400 700"], ["heading-condensed", "400 700"],
+    ["heading-narrow", "400 700"], ["heading-seminarrow", "400 700"], ["heading-normal", "400 700"],
+    ["heading-wide", "400 700"], ["heading-extended", "400 700"], ["heading-ultrawide", "400 700"] ] },
+  { groupe: "LTR BeoSans", polices: [
+    ["ltr-beosans-hard-r21-bold", "400"], ["ltr-beosans-hard-r21-plain", "400"], ["ltr-beosans-hard-r22-bold", "400"],
+    ["ltr-beosans-hard-r22-plain", "400"], ["ltr-beosans-hard-r23-bold", "400"],
+    ["ltr-beosans-soft-r11-bold", "400"], ["ltr-beosans-soft-r11-plain", "400"], ["ltr-beosans-soft-r12-bold", "400"],
+    ["ltr-beosans-soft-r12-plain", "400"], ["ltr-beosans-soft-r13-bold", "400"], ["ltr-beosans-soft-r13-plain", "400"] ] },
+  { groupe: "Didactica Cursive", polices: [
+    ["didactica-cursive", "300 400 500 700 800 900"], ["didactica-cursive-ductus", "300"],
+    ["didactica-cursive-ductus-unl", "300"], ["didactica-cursive-guidelines", "300"] ] },
+  { groupe: "Adobe Jenson Pro", polices: [
+    ["adobe-jenson-pro", "300 400 600 700"], ["adobe-jenson-pro-display", "400 700"],
+    ["adobe-jenson-pro-subhead", "400 700"], ["adobe-jenson-pro-caption", "400 700"] ] },
+  { groupe: "Aukio", polices: [["aukio-std", "400"]] },
+];
+
+const liste = document.getElementById("liste");
+const champ = document.getElementById("texte");
+
+// Une carte par graisse : on voit tout de suite le gras et le léger.
+function carte(famille, graisse) {
+  const el = document.createElement("div");
+  el.className = "carte";
+  el.title = "Cliquer pour copier le nom";
+  const mot = document.createElement("div");
+  mot.className = "mot";
+  mot.style.fontFamily = `"${famille}"`;
+  mot.style.fontWeight = graisse.replace("i", "");
+  mot.style.fontStyle = graisse.endsWith("i") ? "italic" : "normal";
+  const infos = document.createElement("div");
+  infos.className = "infos";
+  infos.innerHTML = `<code></code><span></span>`;
+  infos.firstChild.textContent = famille;
+  infos.lastChild.textContent = graisse;
+  el.append(mot, infos);
+  el.addEventListener("click", () => copier(famille, infos.firstChild));
+  return el;
+}
+
+async function copier(nom, cible) {
+  try {
+    await navigator.clipboard.writeText(`"${nom}"`);
+    cible.textContent = "copié ✓";
+    cible.classList.add("copie");
+  } catch (e) {
+    cible.textContent = "copie impossible";
+    console.error("Copie du nom de police échouée :", e);
+  }
+  setTimeout(() => { cible.textContent = nom; cible.classList.remove("copie"); }, 1200);
+}
+
+function construire() {
+  for (const { groupe, polices } of FAMILLES) {
+    const titre = document.createElement("h2");
+    titre.textContent = groupe;
+    const grille = document.createElement("div");
+    grille.className = "grille";
+    for (const [famille, graisses] of polices) {
+      graisses.split(" ").filter((g) => !g.endsWith("i")).forEach((g) => grille.append(carte(famille, g)));
+    }
+    liste.append(titre, grille);
+  }
+  afficherTexte();
+}
+
+function afficherTexte() {
+  const t = champ.value.trim() || "Runnacer";
+  document.querySelectorAll(".mot").forEach((m) => { m.textContent = t; });
+}
+
+function bascule(bouton, action) {
+  bouton.addEventListener("click", () => {
+    const actif = bouton.getAttribute("aria-pressed") !== "true";
+    bouton.setAttribute("aria-pressed", String(actif));
+    action(actif);
+  });
+}
+
+champ.addEventListener("input", afficherTexte);
+document.getElementById("taille").addEventListener("input", (e) => {
+  document.documentElement.style.setProperty("--taille", e.target.value + "px");
+});
+bascule(document.getElementById("maj"), (a) => liste.classList.toggle("maj", a));
+bascule(document.getElementById("theme"), (a) => {
+  if (a) document.documentElement.dataset.theme = "sombre";
+  else delete document.documentElement.dataset.theme;
+});
+
+construire();
+</script>
+</body>
+</html>

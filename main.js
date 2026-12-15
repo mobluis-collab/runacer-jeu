@@ -41,7 +41,7 @@ function wordStyle(font) {
 }
 
 function lockup({ slogan = true, mode = '' } = {}) {
-  return `<div class="lock"><div class="word" style="${wordStyle(fonts[state.font])}">Runacer</div>` +
+  return `<div class="lock"><div class="word" style="${wordStyle(fonts[state.font])}">Runnacer</div>` +
     sticksSvg(state.sticks, mode) +
     (slogan ? `<p class="slogan"><span>${SLOGAN}</span></p>` : '') + '</div>';
 }
@@ -98,7 +98,7 @@ function handwritten(text) {
 const optionRenderers = {
   palette: swatches,
   font: () => fonts.map((f, i) => option('font', i,
-    `<span class="sample" style="${wordStyle(f)}">Runacer</span><small>${f.name}</small>`)).join(''),
+    `<span class="sample" style="${wordStyle(f)}">Runnacer</span><small>${f.name}</small>`)).join(''),
   sticks: () => STICKS.map((s, i) => option('sticks', i, `${sticksSvg(i)}<small>${s.name}</small>`)).join(''),
   tone: () => TONES.map((t, i) => option('tone', i, `${t.name}<small>${t.desc}</small>`, 'wide')).join(''),
   idea: () => `<label class="field">Ton prénom<input id="name" maxlength="40" autocomplete="given-name" value="${escapeHtml(state.name)}"></label>
@@ -129,7 +129,7 @@ function answers() {
 
 function summary() {
   const a = answers();
-  const lines = ['RUNACER, ma version', `Couleur : ${a.palette}`, `Police : ${a.font}`, `Bâtons : ${a.sticks}`, `Ton : ${a.tone}`];
+  const lines = ['RUNNACER, ma version', `Couleur : ${a.palette}`, `Police : ${a.font}`, `Bâtons : ${a.sticks}`, `Ton : ${a.tone}`];
   if (a.name.trim()) lines.push(`De la part de : ${a.name.trim()}`);
   if (a.idea.trim()) lines.push(`Mon idée : ${a.idea.trim()}`);
   return lines.join('\n');
@@ -161,7 +161,7 @@ const screens = {
       <div class="nav"><button class="ghost" data-go="prev-step">Retour</button>
       <button class="go" data-go="next-step">${state.step === STEPS.length - 1 ? 'Voir ma version' : 'Suivant'}</button></div></div></div>`;
   },
-  end: () => `<div class="end"><p class="count">Ta version de Runacer</p>
+  end: () => `<div class="end"><p class="count">Ta version de Runnacer</p>
     <div class="poster">${lockup({ mode: 'draw' })}</div>
     <pre class="recap">${escapeHtml(summary())}</pre>
     <div class="nav wrap"><button class="go" data-go="send" ${state.sent === 'sending' || state.sent === 'sent' ? 'disabled' : ''}>${state.sent === 'sent' ? 'Envoyé' : 'Envoyer à Louis'}</button>

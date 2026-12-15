@@ -1,0 +1,30 @@
+/* Polices Adobe Fonts du projet (kit Typekit « ngj6lqx »).
+   Les fichiers restent chez Adobe : la licence interdit de les
+   télécharger et de les héberger soi-même. Le kit est chargé par
+   <link href="https://use.typekit.net/ngj6lqx.css"> dans chaque page.
+   Pour ajouter une police : l'ajouter au projet web sur fonts.adobe.com,
+   puis déclarer ici une variable avec son nom.
+
+   Utilisation : font-family: var(--f-carbon); */
+
+:root {
+  --f-carbon:        "t26-carbon", sans-serif;
+  --f-jenson:        "adobe-jenson-pro", serif;
+  --f-jenson-titre:  "adobe-jenson-pro-display", serif;
+  --f-aukio:         "aukio-std", sans-serif;
+  --f-cursive:       "didactica-cursive", cursive;
+  --f-differently:   "differently", sans-serif;
+  --f-parkway:       "parkway-hotel", cursive;
+  --f-parkway-motel: "parkway-motel", cursive;
+  --f-zingiber:      "zingiber-std", sans-serif;
+  --f-zoologic:      "zoologic-style-one", sans-serif;
+  --f-beosans:       "ltr-beosans-hard-r21-bold", sans-serif;
+  --f-beosans-doux:  "ltr-beosans-soft-r11-bold", sans-serif;
+
+  /* Heading Now : une même police déclinée en largeurs. */
+  --f-heading-ultra-etroit: "heading-ultracompressed", sans-serif;
+  --f-heading-etroit:       "heading-condensed", sans-serif;
+  --f-heading:              "heading-normal", sans-serif;
+  --f-heading-large:        "heading-wide", sans-serif;
+  --f-heading-ultra-large:  "heading-ultrawide", sans-serif;
+}

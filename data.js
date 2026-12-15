@@ -7,7 +7,6 @@ export const STORY = [
   'Ça ne changera pas. Et tant mieux.',
   "Mais ce qui peut changer, c'est où tes excès t'emmènent.",
   "Et si, au lieu d'y laisser ta santé, tes proches et ta psyché, ils te rendaient plus fort ?",
-  'Runnacer. Courir pour renaître.',
 ];
 
 export const INVITE = 'Aide-moi à choisir sa couleur, sa police et son ton.';

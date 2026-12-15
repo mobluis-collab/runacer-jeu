@@ -1,7 +1,7 @@
 // Enchaînement des écrans : porte, histoire, logo, jeu, version finale.
 import { createScene } from './scene.js';
 import { STICKS } from './sticks.js';
-import { STORY, INVITE, FONTS, SLOGAN, TONES, STEPS } from './data.js?v=4';
+import { STORY, INVITE, FONTS, SLOGAN, TONES, STEPS } from './data.js?v=5';
 import { THEMES, DEFAULT_THEME } from './themes.js';
 import { loadKitFonts } from './kit.js';
 import { sendResponse } from './api.js';
@@ -40,8 +40,12 @@ function wordStyle(font) {
     `text-transform:${font.upper ? 'uppercase' : 'none'};font-size:${font.size}em`;
 }
 
-function lockup({ slogan = true, mode = '' } = {}) {
-  return `<div class="lock"><div class="word" style="${wordStyle(fonts[state.font])}">Runnacer</div>` +
+// Police de la maison (celle du récit), réglée dans polices/polices.css.
+const HOUSE_STYLE = 'font-family:var(--titre);font-weight:var(--titre-graisse);text-transform:var(--titre-casse);letter-spacing:0';
+
+function lockup({ slogan = true, mode = '', house = false } = {}) {
+  const style = house ? HOUSE_STYLE : wordStyle(fonts[state.font]);
+  return `<div class="lock"><div class="word" style="${style}">Runnacer</div>` +
     sticksSvg(state.sticks, mode) +
     (slogan ? `<p class="slogan"><span>${SLOGAN}</span></p>` : '') + '</div>';
 }
@@ -148,7 +152,7 @@ const screens = {
   story: () => `<div class="center"><p class="count">${state.story + 1} / ${STORY.length}</p>
     <h1 class="line hand" aria-label="${escapeHtml(STORY[state.story])}">${handwritten(STORY[state.story])}</h1>
     <button class="go" data-go="next-story">Suite</button></div>`,
-  intro: () => `<div class="center">${lockup({ slogan: false, mode: 'draw' })}
+  intro: () => `<div class="center">${lockup({ slogan: false, mode: 'draw', house: true })}
     <p class="tag"><span>Courir pour renaître</span></p>
     <p class="hint invite"><span>${INVITE}</span></p>
     <button class="go" data-go="game">Jouer</button></div>`,

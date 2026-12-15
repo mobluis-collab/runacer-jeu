@@ -104,7 +104,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 
 /* Derrière le récit : une zone floutée aux bords fondus, au lieu de bandes noires. */
 .line.hand { text-shadow: 0 0 .35em color-mix(in srgb, var(--bg) 60%, transparent); line-height: 1.5; position: relative; isolation: isolate; }
-.line.hand::before { content: ""; position: absolute; inset: -.9em -1.4em; z-index: -1; pointer-events: none;
+.line.hand::before, .tag::before { content: ""; position: absolute; inset: -.9em -1.4em; z-index: -1; pointer-events: none;
   background: color-mix(in srgb, var(--bg) 38%, transparent);
   backdrop-filter: blur(14px) saturate(.8); -webkit-backdrop-filter: blur(14px) saturate(.8);
   -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); }
@@ -123,3 +123,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .opt.shown { outline: 2px dashed var(--fg); outline-offset: 2px; }
 .opt.swatch.on { outline: 3px solid var(--fg); }
 .opt.swatch.on::after { color: #0b0b0a; background: #ffffff; box-shadow: 0 0 0 2px #0b0b0a; }
+
+/* Écran d'accueil et boutons principaux : même police que le récit. */
+.tag { font-family: var(--titre); font-weight: var(--titre-graisse); text-transform: var(--titre-casse); letter-spacing: 0; font-size: calc(clamp(26px, 6vw, 40px) * var(--titre-echelle)); }
+.tag { position: relative; isolation: isolate; }
+.tag span { background: none; padding: 0; text-shadow: 0 0 .35em color-mix(in srgb, var(--bg) 60%, transparent); }
+.go { font-family: var(--titre); font-weight: var(--titre-graisse); text-transform: var(--titre-casse); letter-spacing: .02em; font-size: 22px; padding: 12px 30px; }

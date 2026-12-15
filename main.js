@@ -26,7 +26,10 @@ function startMusic() {
 
 let fonts = FONTS;
 let stopDictation = null;
-let state = { screen: 'gate', story: 0, step: 0, palette: DEFAULT_THEME, font: 0, sticks: 0, tone: 0, name: '', idea: '', sent: 'idle' };
+let state = { screen: 'gate', story: 0, step: 0, palette: DEFAULT_THEME, font: 0, sticks: 0, tone: 0, name: '', idea: '', sent: 'idle', picks: { palette: [], font: [], sticks: [], tone: [] } };
+
+const SEPARATOR = ' | ';
+const NO_PICK = '(aucun choix)';
 
 function update(patch) {
   state = { ...state, ...patch };
@@ -70,8 +73,9 @@ function applyTheme() {
 }
 
 function option(key, index, inner, extra = '', style = '') {
-  const on = state[key] === index;
-  return `<button class="opt ${extra}${on ? ' on' : ''}" data-key="${key}" data-index="${index}" aria-pressed="${on}" style="${style}">${inner}</button>`;
+  const on = state.picks[key].includes(index);
+  const shown = state[key] === index;
+  return `<button class="opt ${extra}${on ? ' on' : ''}${shown ? ' shown' : ''}" data-key="${key}" data-index="${index}" aria-pressed="${on}" style="${style}">${inner}</button>`;
 }
 
 /** Une vignette d'ambiance : le vrai fond, un R dans la vraie couleur du logo, les bâtons dans l'accent. */
@@ -116,13 +120,19 @@ const optionRenderers = {
     <p class="hint" id="micStatus" role="status"></p>`,
 };
 
+/** Les choix retenus pour une question, dans l'ordre où l'ami les a touchés. */
+function picked(key, label) {
+  const names = state.picks[key].map(label);
+  return names.length > 0 ? names.join(SEPARATOR) : NO_PICK;
+}
+
 function answers() {
   return {
-    palette: THEMES[state.palette].name,
-    font: fonts[state.font].name,
-    sticks: `${STICKS[state.sticks].id} ${STICKS[state.sticks].name}`,
+    palette: picked('palette', (i) => THEMES[i].name),
+    font: picked('font', (i) => fonts[i].name),
+    sticks: picked('sticks', (i) => `${STICKS[i].id} ${STICKS[i].name}`),
     slogan: SLOGAN,
-    tone: TONES[state.tone].name,
+    tone: picked('tone', (i) => TONES[i].name),
     name: state.name,
     idea: state.idea,
   };
@@ -157,13 +167,13 @@ const screens = {
     const step = STEPS[state.step];
     return `<div class="game"><div class="preview">${lockup()}</div>
       <div class="panel"><p class="count">${state.step + 1} / ${STEPS.length}</p>
-      <h2>${step.title}</h2><p class="hint">${step.hint}</p>
+      <h2>${step.title}</h2><p class="hint">${step.hint}</p>${step.key === 'idea' ? '' : `<p class="multi">Tu peux en choisir plusieurs. ${state.picks[step.key].length} retenu${state.picks[step.key].length > 1 ? 's' : ''}.</p>`}
       <div class="opts k-${step.key}">${optionRenderers[step.key]()}</div>
       <div class="nav"><button class="ghost" data-go="prev-step">Retour</button>
       <button class="go" data-go="next-step">${state.step === STEPS.length - 1 ? 'Voir ma version' : 'Suivant'}</button></div></div></div>`;
   },
   end: () => `<div class="end"><p class="count">Ta version de Runacer</p>
-    <div class="poster">${lockup({ mode: 'draw' })}<p class="tone">${TONES[state.tone].name}</p></div>
+    <div class="poster">${lockup({ mode: 'draw' })}</div>
     <pre class="recap">${escapeHtml(summary())}</pre>
     <div class="nav wrap"><button class="go" data-go="send" ${state.sent === 'sending' || state.sent === 'sent' ? 'disabled' : ''}>${state.sent === 'sent' ? 'Envoyé' : 'Envoyer à Louis'}</button>
     <button class="ghost" data-go="copy">Copier</button><button class="ghost" data-go="restart">Recommencer</button></div>
@@ -235,13 +245,21 @@ async function send() {
   }
 }
 
+/** Un toucher retient le choix et le montre ; un second toucher l'enlève. */
+function togglePick(key, index) {
+  const current = state.picks[key];
+  const next = current.includes(index) ? current.filter((i) => i !== index) : [...current, index];
+  const shown = next.includes(index) ? index : next.at(-1) ?? state[key];
+  update({ [key]: shown, picks: { ...state.picks, [key]: next }, sent: 'idle' });
+}
+
 const actions = {
   open: () => { startMusic(); update({ screen: 'story', story: 0 }); },
   'next-story': () => (state.story < STORY.length - 1 ? update({ story: state.story + 1 }) : update({ screen: 'intro' })),
   game: () => update({ screen: 'game', step: 0 }),
   'prev-step': () => (state.step > 0 ? update({ step: state.step - 1 }) : update({ screen: 'intro' })),
   'next-step': () => (state.step < STEPS.length - 1 ? update({ step: state.step + 1 }) : update({ screen: 'end' })),
-  restart: () => update({ screen: 'story', story: 0, step: 0, sent: 'idle' }),
+  restart: () => update({ screen: 'story', story: 0, step: 0, sent: 'idle', picks: { palette: [], font: [], sticks: [], tone: [] } }),
   copy: copySummary,
   send,
 };
@@ -256,7 +274,7 @@ app.addEventListener('click', (event) => {
     return;
   }
   const opt = event.target.closest('.opt');
-  if (opt) update({ [opt.dataset.key]: Number(opt.dataset.index), sent: 'idle' });
+  if (opt) togglePick(opt.dataset.key, Number(opt.dataset.index));
 });
 
 // Les champs texte mettent l'état à jour sans redessiner, pour ne pas perdre le curseur.

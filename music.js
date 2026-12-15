@@ -1,18 +1,27 @@
-// Musique de fond. Le fichier n'est pas fourni : il suffit de déposer un MP3
-// nommé musique.mp3 dans presentation/audio/ pour que le bouton apparaisse.
+// Musique de fond. fond.mp3 est le morceau original publié avec le site.
+// Un fichier musique.mp3 déposé à côté (jamais publié) le remplace sur cet ordinateur.
 // Les navigateurs interdisent le son avant un premier clic : la musique
 // démarre donc quand l'ami appuie sur « Lancer ».
 
-const TRACK = 'audio/musique.mp3';
+const TRACKS = ['audio/musique.mp3', 'audio/fond.mp3'];
 const VOLUME = 0.45;
 
-export async function createMusic(button) {
-  const probe = await fetch(TRACK, { method: 'HEAD' }).catch((error) => {
-    console.error('Musique introuvable', error);
-    return null;
-  });
-  if (!probe?.ok) return { start() {} };
+/** Premier fichier de la liste qui existe, ou null. */
+async function findTrack() {
+  for (const track of TRACKS) {
+    try {
+      const probe = await fetch(track, { method: 'HEAD' });
+      if (probe.ok) return track;
+    } catch (error) {
+      console.error('Musique injoignable', track, error);
+    }
+  }
+  return null;
+}
 
+export async function createMusic(button) {
+  const TRACK = await findTrack();
+  if (!TRACK) return { start() {} };
 
   const audio = new Audio(TRACK);
   audio.loop = true;

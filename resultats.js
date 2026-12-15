@@ -3,6 +3,7 @@
 import { listResponses } from './api.js';
 
 const CODE_KEY = 'runacer-code';
+const SEPARATOR = ' | ';
 const CATEGORIES = [['palette', 'Couleur'], ['font', 'Police'], ['sticks', 'Bâtons'], ['tone', 'Ton']];
 
 const $ = (sel) => document.querySelector(sel);
@@ -25,7 +26,9 @@ function saveCode(code) {
 /** Compte les réponses par valeur, de la plus choisie à la moins choisie. */
 export function tally(rows, key) {
   const counts = new Map();
-  for (const row of rows) counts.set(row[key], (counts.get(row[key]) ?? 0) + 1);
+  for (const row of rows) {
+    for (const value of String(row[key] ?? '').split(SEPARATOR)) counts.set(value, (counts.get(value) ?? 0) + 1);
+  }
   return [...counts].sort((a, b) => b[1] - a[1]);
 }
 
@@ -46,7 +49,7 @@ function renderRow(row) {
   const card = el('article', 'card answer');
   const date = new Date(row.created_at).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' });
   card.append(el('h3', '', row.name || 'Sans prénom'), el('p', 'meta', date));
-  card.append(el('p', 'picks', [row.palette, row.font, row.sticks, row.tone].join(' / ')));
+  for (const [key, label] of CATEGORIES) card.append(el('p', 'picks', `${label} : ${String(row[key]).split(SEPARATOR).join(', ')}`));
   if (row.idea) card.append(el('p', 'idea', row.idea));
   return card;
 }

@@ -6,7 +6,7 @@
 const API_URL = 'https://dwcuevoeaiomqivhjunf.supabase.co/rest/v1';
 const PUBLIC_KEY = 'sb_publishable_yjqWBfepVxLMUeVIwXXNSg_njE_iGwQ';
 
-const LIMITS = { palette: 40, font: 60, sticks: 60, slogan: 160, tone: 60, name: 40, idea: 1500 };
+const LIMITS = { palette: 1200, font: 1200, sticks: 400, slogan: 160, tone: 400, name: 40, idea: 1500 };
 
 function headers(extra = {}) {
   return { apikey: PUBLIC_KEY, Authorization: `Bearer ${PUBLIC_KEY}`, 'Content-Type': 'application/json', ...extra };

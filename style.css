@@ -111,3 +111,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
   .preview { min-height: 30vh; }
   .panel { background: color-mix(in srgb, var(--bg) 74%, transparent); }
 }
+
+/* Choix multiples : coche sur chaque choix retenu, cadre sur celui qui est affiché. */
+.multi { font-size: 12px; color: var(--acc); filter: brightness(1.25); }
+.opt { position: relative; }
+.opt.on::after { content: "✓"; position: absolute; top: 4px; right: 6px; font: 700 13px/1 var(--ui); color: var(--bg); background: var(--fg); width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; }
+.opt.shown { outline: 2px dashed var(--fg); outline-offset: 2px; }
+.opt.swatch.on { outline: 3px solid var(--fg); }
+.opt.swatch.on::after { color: #0b0b0a; background: #ffffff; box-shadow: 0 0 0 2px #0b0b0a; }

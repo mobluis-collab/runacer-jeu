@@ -95,7 +95,7 @@ function swatches() {
   }).join('');
 }
 
-/** Découpe une phrase en mots et en lettres, pour qu'elle s'écrive lettre après lettre. */
+/** Découpe une phrase en mots et en lettres, pour qu'elle se tape lettre après lettre. */
 function handwritten(text) {
   let n = 0;
   return text.split(' ').map((word) =>

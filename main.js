@@ -1,7 +1,8 @@
 // Enchaînement des écrans : porte, histoire, logo, jeu, version finale.
 import { createScene } from './scene.js';
 import { STICKS } from './sticks.js';
-import { STORY, INVITE, PALETTES, FONTS, SLOGAN, TONES, STEPS } from './data.js';
+import { STORY, INVITE, FONTS, SLOGAN, TONES, STEPS } from './data.js';
+import { THEMES, DEFAULT_THEME } from './themes.js';
 import { loadKitFonts } from './kit.js';
 import { sendResponse } from './api.js';
 import { createMusic } from './music.js';
@@ -25,7 +26,7 @@ function startMusic() {
 
 let fonts = FONTS;
 let stopDictation = null;
-let state = { screen: 'gate', story: 0, step: 0, palette: 0, font: 0, sticks: 0, tone: 0, name: '', idea: '', sent: 'idle' };
+let state = { screen: 'gate', story: 0, step: 0, palette: DEFAULT_THEME, font: 0, sticks: 0, tone: 0, name: '', idea: '', sent: 'idle' };
 
 function update(patch) {
   state = { ...state, ...patch };
@@ -54,23 +55,55 @@ function lockup({ slogan = true, mode = '' } = {}) {
 }
 
 function applyTheme() {
-  const p = PALETTES[state.palette];
-  const root = document.documentElement.style;
-  root.setProperty('--bg', p.bg);
-  root.setProperty('--fg', p.fg);
-  root.setProperty('--acc', p.acc);
-  scene.setColors(p.bg, p.acc);
+  const theme = THEMES[state.palette];
+  const root = document.documentElement;
+  root.style.setProperty('--bg', theme.bg);
+  root.style.setProperty('--fg', theme.fg);
+  root.style.setProperty('--acc', theme.acc);
+  root.style.setProperty('--paper', theme.paper ?? theme.bg);
+  root.style.setProperty('--word-fill', theme.word ?? theme.fg);
+  root.style.setProperty('--glow', theme.glow ?? 'transparent');
+  root.dataset.word = theme.word ? 'fill' : 'plain';
+  root.dataset.glow = theme.glow ? 'on' : 'off';
+  scene.setTheme(theme);
   scene.setMode(state.screen === 'game' || state.screen === 'end' ? 'game' : 'story');
 }
 
-function option(key, index, inner, extra = '') {
+function option(key, index, inner, extra = '', style = '') {
   const on = state[key] === index;
-  return `<button class="opt ${extra}${on ? ' on' : ''}" data-key="${key}" data-index="${index}" aria-pressed="${on}">${inner}</button>`;
+  return `<button class="opt ${extra}${on ? ' on' : ''}" data-key="${key}" data-index="${index}" aria-pressed="${on}" style="${style}">${inner}</button>`;
+}
+
+/** Une vignette d'ambiance : le vrai fond, un R dans la vraie couleur du logo, les bâtons dans l'accent. */
+function swatch(theme, index) {
+  const letter = theme.word
+    ? `background:${theme.word};-webkit-background-clip:text;background-clip:text;color:transparent`
+    : `color:${theme.fg}${theme.glow ? `;text-shadow:0 0 6px ${theme.glow},0 0 14px ${theme.glow}` : ''}`;
+  const s = STICKS[state.sticks];
+  const marks = `<svg class="sticks" viewBox="${s.viewBox}" style="fill:${theme.acc}" aria-hidden="true">${s.paths.map((d) => `<path d="${d}"/>`).join('')}</svg>`;
+  return option('palette', index,
+    `<span class="r" style="${letter}">R</span>${marks}<small style="background:${theme.bg};color:${theme.fg}">${theme.name}</small>`,
+    'swatch', `background:${theme.paper ?? theme.bg}`);
+}
+
+function swatches() {
+  let group = '';
+  return THEMES.map((theme, index) => {
+    const heading = theme.group === group ? '' : `<h3 class="group">${theme.group}</h3>`;
+    group = theme.group;
+    return heading + swatch(theme, index);
+  }).join('');
+}
+
+/** Découpe une phrase en mots et en lettres, pour qu'elle s'écrive lettre après lettre. */
+function handwritten(text) {
+  let n = 0;
+  return text.split(' ').map((word) =>
+    `<b class="w">${[...word].map((char) => `<i style="--n:${n++}">${escapeHtml(char)}</i>`).join('')}</b>`).join(' ');
 }
 
 const optionRenderers = {
-  palette: () => PALETTES.map((p, i) => option('palette', i,
-    `<span class="chips"><i style="background:${p.bg}"></i><i style="background:${p.fg}"></i><i style="background:${p.acc}"></i></span><small>${p.name}</small>`)).join(''),
+  palette: swatches,
   font: () => fonts.map((f, i) => option('font', i,
     `<span class="sample" style="${wordStyle(f)}">Runacer</span><small>${f.name}</small>`)).join(''),
   sticks: () => STICKS.map((s, i) => option('sticks', i, `${sticksSvg(i)}<small>${s.name}</small>`)).join(''),
@@ -85,7 +118,7 @@ const optionRenderers = {
 
 function answers() {
   return {
-    palette: PALETTES[state.palette].name,
+    palette: THEMES[state.palette].name,
     font: fonts[state.font].name,
     sticks: `${STICKS[state.sticks].id} ${STICKS[state.sticks].name}`,
     slogan: SLOGAN,
@@ -114,7 +147,7 @@ const screens = {
   gate: () => `<div class="center"><p class="tag"><span>Monte le son</span></p>
     <button class="go" data-go="open">Lancer</button></div>`,
   story: () => `<div class="center"><p class="count">${state.story + 1} / ${STORY.length}</p>
-    <h1 class="line"><span>${STORY[state.story]}</span></h1>
+    <h1 class="line hand" aria-label="${escapeHtml(STORY[state.story])}">${handwritten(STORY[state.story])}</h1>
     <button class="go" data-go="next-story">Suite</button></div>`,
   intro: () => `<div class="center">${lockup({ slogan: false, mode: 'draw' })}
     <p class="tag"><span>Courir pour renaître</span></p>

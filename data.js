@@ -2,60 +2,13 @@
 
 export const STORY = [
   "Il existe des centaines de façons d'être dans l'excès.",
-  'On peut être excessif dans ses relations, dans le travail, dans la fête, dans le sport, dans sa consommation.',
-  'Mais tous ces excès se distinguent en deux catégories.',
+  'On peut être excessif dans ses relations, dans le travail, dans la fête, dans le sport ou bien dans sa consommation de produits.',
+  'Mais dans tous ces excès se distinguent deux catégories.',
   'Il y a ceux qui détruisent ta vie, ton entourage, ta psyché.',
-  "Et il y a ceux qui peuvent te reconstruire, t'aider à gagner confiance en toi, à aller au bout de tes projets.",
+  "Et il y a ceux qui peuvent t'aider à te reconstruire, à gagner confiance en toi et à réaliser tes rêves.",
 ];
 
 export const INVITE = 'Aide-moi à choisir sa couleur, sa police et son ton.';
-
-export const PALETTES = [
-  { name: "Sang", bg: '#0b0b0a', fg: '#ebe4cf', acc: '#c1121f' },
-  { name: "Braise", bg: '#100807', fg: '#f5e1d4', acc: '#ff3b2f' },
-  { name: "Bordeaux", bg: '#160709', fg: '#f0dfd9', acc: '#a8243a' },
-  { name: "Rouille", bg: '#120c09', fg: '#ead9c6', acc: '#b5512a' },
-  { name: "Orange brûlé", bg: '#0d0a08', fg: '#f2e8da', acc: '#ff6a1a' },
-  { name: "Cuivre", bg: '#100c0a', fg: '#f0e2d0', acc: '#c77b3f' },
-  { name: "Stade", bg: '#15100b', fg: '#f4e6c3', acc: '#e8a317' },
-  { name: "Nicotine", bg: '#141310', fg: '#f1ead2', acc: '#e8c52a' },
-  { name: "Acide", bg: '#0c0c0b', fg: '#ebe4cf', acc: '#c9d53a' },
-  { name: "Poison", bg: '#08100a', fg: '#e2f0df', acc: '#5dff3b' },
-  { name: "Kaki", bg: '#0f100b', fg: '#e4e2cf', acc: '#8a8f3c' },
-  { name: "Forêt", bg: '#0a1410', fg: '#e6eadf', acc: '#d9a441' },
-  { name: "Menthe", bg: '#0a0f0d', fg: '#e6efe9', acc: '#2fe6a0' },
-  { name: "Pétrole", bg: '#071316', fg: '#e3ece9', acc: '#1fb5a8' },
-  { name: "Glacier", bg: '#0a0e12', fg: '#e9f2f7', acc: '#7fd6ff' },
-  { name: "Néon bleu", bg: '#07090f', fg: '#e8eef5', acc: '#2e7dff' },
-  { name: "Minuit", bg: '#0a0d1f', fg: '#e6e9f7', acc: '#f2c230' },
-  { name: "Nuit", bg: '#14112e', fg: '#f4f1ea', acc: '#ff4a1c' },
-  { name: "Ultraviolet", bg: '#0e0a17', fg: '#ece6f5', acc: '#9b5cff' },
-  { name: "Prune", bg: '#170b17', fg: '#f1e3ee', acc: '#e85aa8' },
-  { name: "Épingle", bg: '#0b0b0b', fg: '#f3eedf', acc: '#ff2e88' },
-  { name: "Bubblegum", bg: '#120a10', fg: '#f7e6f0', acc: '#ff7ac8' },
-  { name: "Chrome", bg: '#0c0c0d', fg: '#f2f2f2', acc: '#b9bcc2' },
-  { name: "Asphalte", bg: '#1a1a1a', fg: '#e6e6e3', acc: '#ff5a36' },
-  { name: "Noir total", bg: '#000000', fg: '#ffffff', acc: '#ffffff' },
-  { name: "Rouge vif", bg: '#c1121f', fg: '#f6efe0', acc: '#0b0b0a' },
-  { name: "Orange", bg: '#f05a1a', fg: '#0b0b0a', acc: '#f4f1ea' },
-  { name: "Jaune taxi", bg: '#f2c81b', fg: '#0b0b0a', acc: '#c1121f' },
-  { name: "Rose punk", bg: '#ff2e88', fg: '#0b0b0b', acc: '#f5e000' },
-  { name: "Violet", bg: '#5a2ea6', fg: '#f4f1ea', acc: '#c9f03a' },
-  { name: "Bleu Klein", bg: '#1432d9', fg: '#f4f1ea', acc: '#ffd400' },
-  { name: "Turquoise", bg: '#16a3a0', fg: '#0b0b0a', acc: '#f6efe0' },
-  { name: "Vert bouteille", bg: '#0f4a35', fg: '#f1ead2', acc: '#e8c52a' },
-  { name: "Kaki armée", bg: '#5b5f35', fg: '#f1ead2', acc: '#0b0b0a' },
-  { name: "Marron cuir", bg: '#4a2c1a', fg: '#f1e3c8', acc: '#e8a317' },
-  { name: "Papier", bg: '#ebe4cf', fg: '#0b0b0a', acc: '#c1121f' },
-  { name: "Blanc et bleu", bg: '#f4f1ea', fg: '#0b0b0a', acc: '#1432d9' },
-  { name: "Crème et vert", bg: '#f1ead2', fg: '#10241a', acc: '#1e7a4f' },
-  { name: "Béton", bg: '#cfcfca', fg: '#0b0b0a', acc: '#ff4a1c' },
-  { name: "Rose pâle", bg: '#f6d9df', fg: '#1a0b10', acc: '#c1121f' },
-  { name: "Kraft", bg: '#c9a878', fg: '#1a120a', acc: '#7a1e12' },
-  { name: "Ciel", bg: '#cfe4f2', fg: '#0a1622', acc: '#e8351e' },
-  { name: "Menthe pâle", bg: '#d9efe2', fg: '#0b1a12', acc: '#ff2e88' },
-  { name: "Blanc pur", bg: '#ffffff', fg: '#000000', acc: '#000000' },
-];
 
 export const FONTS = [
   { id: 'carbon', name: "Carbon", css: "'t26-carbon', monospace", weight: 700, upper: true, track: '-0.02em', size: 1 },
@@ -116,7 +69,7 @@ export const TONES = [
 ];
 
 export const STEPS = [
-  { key: 'palette', title: 'Quelle couleur ?', hint: 'Touche une couleur : tout change autour de toi. Fais défiler.' },
+  { key: 'palette', title: 'Quelle ambiance ?', hint: 'Dégradés, néons, motifs, couleurs franches. Touche, tout change autour de toi.' },
   { key: 'font', title: 'Quelle police ?', hint: 'Le nom de la marque dans toutes ses tenues. Fais défiler.' },
   { key: 'sticks', title: 'Quels bâtons ?', hint: 'Six traits sur un mur : un par jour tenu.' },
   { key: 'tone', title: 'Quel ton ?', hint: 'Comment la marque doit te parler.' },

@@ -22,7 +22,8 @@ const vertexShader = `
 // de la couleur choisie pendant le jeu (uTint).
 const fragmentShader = `
   uniform sampler2D map;
-  uniform vec3 uAccent;
+  uniform vec3 uShadow;
+  uniform vec3 uHighlight;
   uniform float uTint;
   uniform float uDim;
   uniform float uDepth;
@@ -31,7 +32,7 @@ const fragmentShader = `
   void main() {
     vec3 photo = texture2D(map, vUv).rgb;
     float grey = dot(photo, vec3(0.299, 0.587, 0.114));
-    vec3 duo = mix(uAccent * 0.08, uAccent * 1.25 + 0.12, smoothstep(0.05, 0.95, grey));
+    vec3 duo = mix(uShadow, uHighlight, smoothstep(0.05, 0.95, grey));
     vec3 col = mix(photo, duo, uTint) * uDim;
     float far = 1.0 - smoothstep(uDepth * 0.55, uDepth * 0.95, vDepth);
     float near = smoothstep(1.2, 5.0, vDepth);
@@ -53,17 +54,20 @@ function placePlane(mesh, index, spread) {
 }
 
 export function createScene(canvas) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  // Fond transparent : le dégradé ou le motif de l'ambiance est peint par la page, derrière les photos.
+  renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(62, 1, 0.1, DEPTH + 10);
   const uniforms = {
-    uAccent: { value: hexToVec3('#c1121f') },
+    uShadow: { value: new THREE.Vector3(0.06, 0.006, 0.01) },
+    uHighlight: { value: new THREE.Vector3(1, 0.2, 0.25) },
     uTint: { value: 0 },
-    uDim: { value: 0.46 },
+    uDim: { value: 0.34 },
     uDepth: { value: DEPTH },
   };
-  const target = { tint: 0, dim: 0.46 };
+  const target = { tint: 0, dim: 0.34 };
   const pointer = { x: 0, y: 0 };
   let speed = CRUISE_SPEED;
   let spread = 1;
@@ -134,11 +138,16 @@ export function createScene(canvas) {
     /** mode : 'story' (photos en couleurs) ou 'game' (photos teintées, plus sombres). */
     setMode(mode) {
       target.tint = mode === 'game' ? 0.92 : 0;
-      target.dim = mode === 'game' ? 0.36 : 0.46;
+      target.dim = mode === 'game' ? 0.42 : 0.34;
     },
-    setColors(bg, accent) {
-      renderer.setClearColor(new THREE.Color().setRGB(...hexToVec3(bg).toArray(), THREE.SRGBColorSpace));
-      uniforms.uAccent.value.copy(hexToVec3(accent));
+    /** Teinte des photos : les deux couleurs de l'ambiance, ou à défaut une gamme tirée de l'accent. */
+    setTheme(theme) {
+      const accent = hexToVec3(theme.acc);
+      const [shadow, highlight] = theme.duo
+        ? theme.duo.map(hexToVec3)
+        : [accent.clone().multiplyScalar(0.08), accent.clone().multiplyScalar(1.25).addScalar(0.12)];
+      uniforms.uShadow.value.copy(shadow);
+      uniforms.uHighlight.value.copy(highlight);
     },
   };
 }

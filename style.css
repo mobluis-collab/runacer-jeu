@@ -139,3 +139,5 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .line.hand { max-width: min(19em, calc(100vw - 64px)); }
 /* Compteur lisible même sur les photos. */
 .count { text-shadow: 0 0 .4em var(--bg), 0 0 1em var(--bg), 0 0 1.6em var(--bg); }
+/* Le bouton passe toujours au-dessus des photos (couche à part, utile sur iPhone). */
+.go { position: relative; z-index: 2; transform: translateZ(0); }

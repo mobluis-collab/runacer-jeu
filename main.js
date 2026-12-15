@@ -1,26 +1,30 @@
-// Enchaînement des écrans : porte, intro, histoire, jeu, version finale.
+// Enchaînement des écrans : porte, histoire, logo, jeu, version finale.
 import { createScene } from './scene.js';
 import { STICKS } from './sticks.js';
-import { STORY, PALETTES, FONTS, SLOGANS, TONES, STEPS } from './data.js';
+import { STORY, INVITE, PALETTES, FONTS, SLOGANS, TONES, STEPS } from './data.js';
 import { loadKitFonts } from './kit.js';
 import { sendResponse } from './api.js';
-import { createDrums } from './drums.js';
 import { createMusic } from './music.js';
 import { voiceSupported, startDictation } from './voice.js';
-
-const BEATS = [0, 0.5, 1, 1.5, 2, 2.75];
-const REVEAL_DELAY = 0.45;
 
 const $ = (sel) => document.querySelector(sel);
 const app = $('#app');
 const scene = createScene($('#gl'));
-const drums = createDrums();
-let music = { start() {} };
-createMusic($('#sound')).then((player) => { music = player; });
+// La musique part au clic sur « Lancer ». Si le fichier finit de se charger après ce clic, elle part à ce moment-là.
+let music = null;
+let musicWanted = false;
+createMusic($('#sound')).then((player) => {
+  music = player;
+  if (musicWanted) music.start();
+});
+
+function startMusic() {
+  musicWanted = true;
+  if (music) music.start();
+}
 
 let fonts = FONTS;
 let stopDictation = null;
-let introTimers = [];
 let state = { screen: 'gate', story: 0, step: 0, palette: 0, font: 0, sticks: 0, slogan: 0, tone: 0, name: '', idea: '', sent: 'idle' };
 
 function update(patch) {
@@ -110,12 +114,13 @@ const SEND_STATUS = {
 const screens = {
   gate: () => `<div class="center"><p class="tag"><span>Monte le son</span></p>
     <button class="go" data-go="open">Lancer</button></div>`,
-  intro: () => `<div class="center intro">${lockup({ slogan: false, mode: 'beat' })}
-    <p class="tag"><span>Courir pour renaître</span></p>
-    <button class="go" data-go="story">Entrer</button></div>`,
   story: () => `<div class="center"><p class="count">${state.story + 1} / ${STORY.length}</p>
     <h1 class="line"><span>${STORY[state.story]}</span></h1>
-    <button class="go" data-go="next-story">${state.story === STORY.length - 1 ? 'Jouer' : 'Suite'}</button></div>`,
+    <button class="go" data-go="next-story">Suite</button></div>`,
+  intro: () => `<div class="center">${lockup({ slogan: false, mode: 'draw' })}
+    <p class="tag"><span>Courir pour renaître</span></p>
+    <p class="hint invite"><span>${INVITE}</span></p>
+    <button class="go" data-go="game">Jouer</button></div>`,
   game: () => {
     const step = STEPS[state.step];
     return `<div class="game"><div class="preview">${lockup()}</div>
@@ -137,19 +142,6 @@ function render() {
   applyTheme();
   app.dataset.screen = state.screen;
   app.innerHTML = screens[state.screen]();
-}
-
-/** Six coups de batterie, un bâton par coup, puis le nom de la marque. */
-function playIntro() {
-  introTimers.forEach(clearTimeout);
-  drums.play(BEATS);
-  const paths = [...app.querySelectorAll('.sticks.beat path')];
-  introTimers = BEATS.map((beat, i) => setTimeout(() => {
-    paths[i]?.classList.add('hit');
-    app.classList.remove('shake');
-    requestAnimationFrame(() => app.classList.add('shake'));
-  }, beat * 1000 + 60));
-  introTimers.push(setTimeout(() => app.querySelector('.intro')?.classList.add('ready'), (BEATS.at(-1) + REVEAL_DELAY) * 1000));
 }
 
 function toggleDictation() {
@@ -202,12 +194,12 @@ async function send() {
 }
 
 const actions = {
-  open: () => { update({ screen: 'intro' }); playIntro(); },
-  story: () => { music.start(); update({ screen: 'story', story: 0 }); },
-  'next-story': () => (state.story < STORY.length - 1 ? update({ story: state.story + 1 }) : update({ screen: 'game', step: 0 })),
-  'prev-step': () => (state.step > 0 ? update({ step: state.step - 1 }) : update({ screen: 'story', story: STORY.length - 1 })),
+  open: () => { startMusic(); update({ screen: 'story', story: 0 }); },
+  'next-story': () => (state.story < STORY.length - 1 ? update({ story: state.story + 1 }) : update({ screen: 'intro' })),
+  game: () => update({ screen: 'game', step: 0 }),
+  'prev-step': () => (state.step > 0 ? update({ step: state.step - 1 }) : update({ screen: 'intro' })),
   'next-step': () => (state.step < STEPS.length - 1 ? update({ step: state.step + 1 }) : update({ screen: 'end' })),
-  restart: () => { update({ screen: 'intro', story: 0, step: 0, sent: 'idle' }); playIntro(); },
+  restart: () => update({ screen: 'story', story: 0, step: 0, sent: 'idle' }),
   copy: copySummary,
   send,
 };

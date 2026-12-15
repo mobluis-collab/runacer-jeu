@@ -1,1 +1,1 @@
-Dépose ici ton fichier nommé musique.mp3 : il sera joué en fond dès que l'ami appuie sur « Entrer ».
+Dépose ici ton fichier nommé musique.mp3 : il sera joué en fond dès que l'ami appuie sur « Lancer ».

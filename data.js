@@ -6,8 +6,9 @@ export const STORY = [
   "On garde tout : la nuit, la bande, l'envie d'aller trop loin.",
   'On change juste de dose.',
   'Le running ne sauve pas tout. Mais il peut te sauver.',
-  "Voilà l'idée. Maintenant, aide-moi à lui donner une gueule.",
 ];
+
+export const INVITE = 'Maintenant, aide-moi à lui donner une gueule.';
 
 export const PALETTES = [
   { id: 'sang', name: 'Sang', bg: '#0b0b0a', fg: '#ebe4cf', acc: '#c1121f' },

@@ -1,11 +1,11 @@
 // Contenu de la présentation : tout ce que les amis lisent et choisissent.
 
 export const STORY = [
-  'Il existe des centaines de façons de se faire du mal.',
-  "L'alcool. La cocaïne. La fête. L'amour. Le sport. La fatigue.",
+  "Il existe des centaines de façons d'être dans l'excès.",
+  'Les relations. Le travail. La fête. Le sport.',
   'Elles se distinguent en deux catégories.',
-  'Celles qui détruisent. Celles qui reconstruisent.',
-  'À toi de choisir la tienne.',
+  'Celle qui détruit. Ta vie, ta psyché, ton entourage.',
+  'Et celle qui te reconstruit. Le sport. Le running.',
 ];
 
 export const PALETTES = [
